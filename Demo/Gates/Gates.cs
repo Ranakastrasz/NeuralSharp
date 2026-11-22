@@ -14,7 +14,7 @@ namespace Demo.Gates
             GateTest[] gateTests = new[]
             {
                 new GateTest("BUFFER", 1, inputs => CalculateBUFFER(inputs[0]),
-                    BuildLayers(1, 1,size,size  )),
+                    BuildLayers(1, 1,size,size)),
 
                 new GateTest("NOT", 1, inputs => CalculateNOT(inputs[0]),
                     BuildLayers(1, 1,size,size)),
@@ -39,12 +39,49 @@ namespace Demo.Gates
             };
             return gateTests;
         }
+        private static List<(float[] Inputs, float[] Expected)> CreateTruthTable(GateTest gateTest)
+        {
+            List<(float[] Inputs, float[] Expected)> values = new List<(float[] Inputs, float[] Expected)>();
+            int combinations = 1 << gateTest.InputCount;
 
-        public sealed record GateTest(
-    string Name,
-    int InputCount,
-    Func<float[], float> Calculate,
-    int[] LayerSizes);
+            for(int combination = 0; combination < combinations; combination++)
+            {
+                float[] inputs = new float[gateTest.InputCount];
+
+                for(int inputIndex = 0; inputIndex < gateTest.InputCount; inputIndex++)
+                {
+                    int bitPosition = gateTest.InputCount - inputIndex - 1;
+                    inputs[inputIndex] = (combination & (1 << bitPosition)) == 0 ? 0f : 1f;
+                }
+
+                values.Add((inputs, new[] { gateTest.Calculate(inputs) }));
+            }
+
+            return values;
+        }
+
+        public sealed record GateTest
+        {
+            public string Name;
+            public int InputCount;
+            public Func<float[], float> Calculate;
+            public int[] LayerSizes;
+            public List<(float[] Inputs, float[] Expected)> TruthTables;
+            public GateTest (
+                string name,
+                int inputCount,
+                Func<float[], float> calculate,
+                int[] layerSizes)
+            {
+                Name = name;
+                InputCount = inputCount;
+                Calculate = calculate;
+                LayerSizes = layerSizes;
+                TruthTables = CreateTruthTable(this);
+            }
+        }
+
+
 
         public static int[] BuildLayers(int inputCount, int outputCount, params int[] hiddenSizes)
         {

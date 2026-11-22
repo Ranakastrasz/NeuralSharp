@@ -21,11 +21,12 @@ services.AddTransient<IActivationFunction, Sigmoid>();
 services.AddTransient<INeuralNetworkIo>(_ => new FileNetworkIo("./network.json"));
 services.AddTransient<INetworkMutator, NetworkMutator>();
 services.AddTransient<IFloatMutator, FloatMutator>();
-services.AddTransient<IMutationDecider>(_ => new MutationDecider(0.01f));
+services.AddTransient<IMutationDecider>(_ => new MutationDecider(0.1f));
 services.AddTransient<NetworkTrainer>();
 services.AddLogging(b => b
     .AddFilter("Microsoft", LogLevel.Warning)
     .AddFilter("System", LogLevel.Warning)
+    .AddFilter(typeof(NetworkTrainer).FullName, LogLevel.Warning) // or LogLevel.None to fully silence
     .AddConsole());
 var registrar = new TypeRegistrar(services);
 
@@ -55,7 +56,7 @@ app.Configure(config =>
 #endif
 });
 
-app.Run(new[] { "testGates", "12", "100" });
+app.Run(new[] { "testGatesGenetic", "100", "25", "8" });
 
 // If args were supplied, run once and exit (normal CLI behaviour).
 if(args.Length > 0)

@@ -12,15 +12,15 @@ namespace Trainer.Commands;
 internal sealed class
     Test3Command : Command<Test3Command.Settings>
 {
-    private readonly IWeightGenerator w;
-    private readonly IBiasGenerator b;
+    private readonly IWeightGenerator _weightGenerator;
+    private readonly IBiasGenerator _biasGenerator;
     private readonly IActivationFunction _activationFunction;
     private readonly NetworkTrainer _evolution;
 
     public Test3Command(IWeightGenerator w, IBiasGenerator b, IActivationFunction activationFunction, NetworkTrainer evolution)
     {
-        this.w = w;
-        this.b = b;
+        this._weightGenerator = w;
+        this._biasGenerator = b;
         _activationFunction = activationFunction;
         _evolution = evolution;
     }
@@ -49,7 +49,7 @@ internal sealed class
         }
         else
         {
-            network = new NeuralNetwork(w, b, layers);
+            network = new NeuralNetwork(_weightGenerator, _biasGenerator, layers);
         }
        
         var evolutionConfig = new NetworkTrainerConfig(settings.Generations, settings.Offspring, settings.Runs);
