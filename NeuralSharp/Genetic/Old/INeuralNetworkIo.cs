@@ -4,6 +4,6 @@ namespace NeuralSharp.Genetic;
 
 public interface INeuralNetworkIo
 {
-    Task<NetworkConfig?> Load();
-    Task Save(NetworkConfig network);
+    Task<NeuralNetworkData?> Load();
+    Task Save(NeuralNetworkData network);
 }

@@ -74,7 +74,7 @@ public class NetworkBenchmarks
                     }
                 }
             }
-        }).ToObject<NetworkConfig>();
+        }).ToObject<NeuralNetworkData>();
 
         network = new NeuralNetwork(networkData);
         input = new[] { 0.1f, 0.8f };

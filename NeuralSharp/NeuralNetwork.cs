@@ -46,7 +46,7 @@ public sealed class NeuralNetwork
     /// </summary>
     /// <param name="activationFunction"></param>
     /// <param name="networkConfig"></param>
-    public NeuralNetwork(NetworkConfig networkConfig)
+    public NeuralNetwork(NeuralNetworkData networkConfig)
     {
         Layers = new Layer[networkConfig.Layers.Length];
         for (var i = 0; i < Layers.Length; i++)

@@ -12,11 +12,11 @@ public class FileNetworkIo : INeuralNetworkIo
         _filename = filename;
     }
 
-    public async Task<NetworkConfig?> Load()
+    public async Task<NeuralNetworkData?> Load()
     {
         try
         {
-            return JsonSerializer.Deserialize<NetworkConfig>(await File.ReadAllTextAsync(_filename));
+            return JsonSerializer.Deserialize<NeuralNetworkData>(await File.ReadAllTextAsync(_filename));
         }
         catch
         {
@@ -24,7 +24,7 @@ public class FileNetworkIo : INeuralNetworkIo
         }
     }
 
-    public async Task Save(NetworkConfig network)
+    public async Task Save(NeuralNetworkData network)
     {
         await File.WriteAllTextAsync(_filename, JsonSerializer.Serialize(network));
     }

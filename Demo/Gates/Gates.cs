@@ -39,6 +39,21 @@ namespace Demo.Gates
             };
             return gateTests;
         }
+
+        internal static GateTest[] GetTest(string name, int size)
+        {
+            GateTest[] tests = GetTests(size);
+
+            if(tests.Any(t => t.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
+            {
+                return tests.Where(t => t.Name.Equals(name, StringComparison.OrdinalIgnoreCase)).ToArray();
+            }
+            else
+            {
+                throw new ArgumentException($"Gate test '{name}' not found.");
+            }
+
+        }
         private static List<(float[] Inputs, float[] Expected)> CreateTruthTable(GateTest gateTest)
         {
             List<(float[] Inputs, float[] Expected)> values = new List<(float[] Inputs, float[] Expected)>();

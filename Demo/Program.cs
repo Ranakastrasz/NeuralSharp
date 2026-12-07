@@ -56,7 +56,7 @@ app.Configure(config =>
 #endif
 });
 
-app.Run(new[] { "testGatesGenetic", "100", "25", "8" });
+app.Run(new[] { "testGatesGenetic", "1000", "50", "4" });
 
 // If args were supplied, run once and exit (normal CLI behaviour).
 if(args.Length > 0)

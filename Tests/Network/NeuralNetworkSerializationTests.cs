@@ -24,7 +24,7 @@ public class NeuralNetworkSerializationTests
             new NeuralNetwork(mockWeightGenerator.Object, mockBiasGenerator.Object, 1);
 
         //Act
-        var networkData = NetworkConfig.From(network);
+        var networkData = NeuralNetworkData.From(network);
         var serializedNetwork = JsonSerializer.Serialize(networkData);
 
         //Assert
@@ -61,7 +61,7 @@ public class NeuralNetworkSerializationTests
             new NeuralNetwork(mockWeightGenerator.Object, mockBiasGenerator.Object, 2, 2);
 
         //Act
-        var networkData = NetworkConfig.From(network);
+        var networkData = NeuralNetworkData.From(network);
         var serializedNetwork = JsonSerializer.Serialize(networkData);
 
         //Assert
@@ -120,7 +120,7 @@ public class NeuralNetworkSerializationTests
             new NeuralNetwork(mockWeightGenerator.Object, mockBiasGenerator.Object, 2, 2);
 
         //Act
-        var networkData = NetworkConfig.From(network);
+        var networkData = NeuralNetworkData.From(network);
         var serializedNetwork = JsonSerializer.Serialize(networkData);
 
         //Assert

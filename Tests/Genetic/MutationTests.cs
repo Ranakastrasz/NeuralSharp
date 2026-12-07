@@ -45,7 +45,7 @@ public class MutationTests
                     }
                 }
             }
-        }).ToObject<NetworkConfig>();
+        }).ToObject<NeuralNetworkData>();
 
         var fitnessFunction = (NeuralNetwork n) => 0.1f;
         var mockMutationDecider = new Mock<IMutationDecider>();
@@ -96,7 +96,7 @@ public class MutationTests
                     }
                 }
             }
-        }).ToObject<NetworkConfig>();
+        }).ToObject<NeuralNetworkData>();
 
         Assert.True(expectedNetwork == mutatedNetwork);
     }

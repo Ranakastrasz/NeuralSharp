@@ -6,7 +6,7 @@ namespace NeuralSharp.Genetic;
 
 public static class NetworkCrossover
 {
-    public static NetworkConfig CrossOver(this NetworkConfig ac, NetworkConfig bc)
+    public static NeuralNetworkData CrossOver(this NeuralNetworkData ac, NeuralNetworkData bc)
     {
         var m = new MutationDecider(0.5f);
 
@@ -25,18 +25,18 @@ public static class NetworkCrossover
             layers[i] = new LayerConfig(neurons);
         }
 
-        return new NetworkConfig(layers);
+        return new NeuralNetworkData(layers);
     }
 
-    public static NetworkConfig CrossOver(this IEnumerable<NetworkConfig> networks)
+    public static NeuralNetworkData CrossOver(this IEnumerable<NeuralNetworkData> networks)
     {
         var child = networks.First();
         return networks.Skip(1).Aggregate(child, (current, networkConfig) => current.CrossOver(networkConfig));
     }
 
-    public static IEnumerable<NetworkConfig> CrossOver(this IEnumerable<NetworkConfig> results, int childrenCount)
+    public static IEnumerable<NeuralNetworkData> CrossOver(this IEnumerable<NeuralNetworkData> results, int childrenCount)
     {
-        var children = new List<NetworkConfig>();
+        var children = new List<NeuralNetworkData>();
         for (var l = 0; l < childrenCount; l++)
         {
             children.Add(results.CrossOver());
@@ -147,17 +147,17 @@ public sealed class NetworkMutator : INetworkMutator
         return network;
     }
 
-    public NetworkConfig Mutate(NetworkConfig network)
+    public NeuralNetworkData Mutate(NeuralNetworkData network)
     {
         var layers = network.Layers
             .Select(layer => layer.Neurons
                 .Select(neuron => new NeuronData(Mutate(neuron.Bias), neuron.Weights.Select(Mutate).ToArray())).ToArray())
             .Select(neurons => new LayerConfig(neurons)).ToArray();
 
-        return new NetworkConfig(layers);
+        return new NeuralNetworkData(layers);
     }
 
-    public NeuralNetwork MutateFromConfig(NetworkConfig network)
+    public NeuralNetwork MutateFromConfig(NeuralNetworkData network)
     {
         var layers = new Layer[network.Layers.Length];
         for (var i = 0; i < layers.Length; i++)

@@ -5,6 +5,6 @@ namespace NeuralSharp.Genetic;
 public interface INetworkMutator
 {
     NeuralNetwork Mutate(NeuralNetwork network);
-    NetworkConfig Mutate(NetworkConfig network);
-    NeuralNetwork MutateFromConfig(NetworkConfig network);
+    NeuralNetworkData Mutate(NeuralNetworkData network);
+    NeuralNetwork MutateFromConfig(NeuralNetworkData network);
 }

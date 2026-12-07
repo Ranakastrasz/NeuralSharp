@@ -30,7 +30,7 @@ public class NeuralNetworkBackPropagateTests
                     }
                 }
             }
-        }).ToObject<NetworkConfig>();
+        }).ToObject<NeuralNetworkData>();
 
         var mockActivator = new Mock<IActivationFunction>();
         mockActivator.Setup(i => i.Activate(It.IsAny<float>())).Returns<float>(x => x / 0.5f);
@@ -83,7 +83,7 @@ public class NeuralNetworkBackPropagateTests
                     }
                 }
             }
-        }).ToObject<NetworkConfig>();
+        }).ToObject<NeuralNetworkData>();
 
         var mockActivator = new Mock<IActivationFunction>();
         mockActivator.Setup(i => i.Activate(It.IsAny<float>())).Returns<float>(x => x / 2);
@@ -165,7 +165,7 @@ public class NeuralNetworkBackPropagateTests
                     }
                 }
             }
-        }).ToObject<NetworkConfig>();
+        }).ToObject<NeuralNetworkData>();
 
         var mockActivator = new Mock<IActivationFunction>();
         mockActivator.Setup(i => i.Activate(It.IsAny<float>())).Returns<float>(x => x / 2);
@@ -177,10 +177,10 @@ public class NeuralNetworkBackPropagateTests
 
         //Act
         var firstIterationOutput = network.BackPropagate(mockActivator.Object, input, expected);
-        var firstIterationNetwork = NetworkConfig.From(network);
+        var firstIterationNetwork = NeuralNetworkData.From(network);
 
         var secondIterationOutput = network.BackPropagate(mockActivator.Object, input, expected);
-        var secondIterationNetwork = NetworkConfig.From(network);
+        var secondIterationNetwork = NeuralNetworkData.From(network);
 
         //Assert
         Assert.Equal(new[] { 0.38625f, 0.63375f }, firstIterationOutput);
@@ -266,7 +266,7 @@ public class NeuralNetworkBackPropagateTests
                     }
                 }
             }
-        }).ToObject<NetworkConfig>();
+        }).ToObject<NeuralNetworkData>();
 
         var expectedSecondIterationNetwork = JObject.FromObject(new
         {
@@ -348,7 +348,7 @@ public class NeuralNetworkBackPropagateTests
                     }
                 }
             }
-        }).ToObject<NetworkConfig>();
+        }).ToObject<NeuralNetworkData>();
 
         Assert.Equal(expectedFirstIterationNetwork, firstIterationNetwork);
         Assert.Equal(expectedSecondIterationNetwork, secondIterationNetwork);

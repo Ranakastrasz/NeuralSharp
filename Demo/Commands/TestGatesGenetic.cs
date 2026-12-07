@@ -60,8 +60,8 @@ internal sealed class
         Console.WriteLine($"Running TestGatesGenetic with {settings.Offspring} population, network size {settings.Size} for {settings.Generations} generations.");
         Console.WriteLine("#####################################");
 
-        _tests = Gates.Gates.GetTests(settings.Size);
-        _networks = new NeuralNetwork[settings.Size];
+        _tests = Gates.Gates.GetTest("XOR", settings.Size);
+        _networks = new NeuralNetwork[_tests.Length];
 
         _fitnessScores = new List<float>[_tests.Length];
         for(int i = 0; i < _fitnessScores.Length; i++)
@@ -114,7 +114,7 @@ internal sealed class
         int[] layers = test.LayerSizes;
         string fileName = $"network_{test.Name}_{string.Join("_", layers)}.json";
         FileNetworkIo fileNetwork = new FileNetworkIo(fileName);
-        NetworkConfig? networkConfig = null;//await fileNetwork.Load();
+        NeuralNetworkData? networkConfig = null;//await fileNetwork.Load(); // Dont include load right now, since the algorithm only barely works as is. Later
         if(networkConfig != null)
         {
             _networks[testIndex] = new NeuralNetwork(networkConfig);
@@ -147,7 +147,6 @@ internal sealed class
             _fitnessScores[testIndex].Add(fitness);
 
             error = 1 - fitness;
-
 
             if(_softPassAt[testIndex] == 0 && error <= 0.1f)
             {

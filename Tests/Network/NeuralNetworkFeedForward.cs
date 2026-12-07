@@ -29,7 +29,7 @@ public class NeuralNetworkFeedForward
                     }
                 }
             }
-        }).ToObject<NetworkConfig>();
+        }).ToObject<NeuralNetworkData>();
 
         var mockActivator = new Mock<IActivationFunction>();
         mockActivator.Setup(i => i.Activate(It.IsAny<float>())).Returns<float>(x => x / 0.5f);
@@ -81,7 +81,7 @@ public class NeuralNetworkFeedForward
                     }
                 }
             }
-        }).ToObject<NetworkConfig>();
+        }).ToObject<NeuralNetworkData>();
 
         var mockActivator = new Mock<IActivationFunction>();
         mockActivator.Setup(i => i.Activate(It.IsAny<float>())).Returns<float>(x => x / 2);
@@ -157,7 +157,7 @@ public class NeuralNetworkFeedForward
                     }
                 }
             }
-        }).ToObject<NetworkConfig>();
+        }).ToObject<NeuralNetworkData>();
 
         var mockActivator = new Mock<IActivationFunction>();
         mockActivator.Setup(i => i.Activate(It.IsAny<float>())).Returns<float>(x => x / 2);

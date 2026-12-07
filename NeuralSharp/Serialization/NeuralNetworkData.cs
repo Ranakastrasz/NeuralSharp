@@ -1,13 +1,19 @@
 ﻿namespace NeuralSharp.Serialization;
 
-public sealed record NetworkConfig(LayerConfig[] Layers)
+/// <summary>
+/// Represents a configuration of a neural network, including its layers and their respective neuron data.
+/// Does not include any functionality.
+/// May also need to include activation function.
+/// </summary>
+/// <param name="Layers"></param>
+public sealed record NeuralNetworkData(LayerConfig[] Layers)
 {
-    public bool Equals(NetworkConfig other)
+    public bool Equals(NeuralNetworkData? other)
     {
         return other != null && Layers.SequenceEqual(other.Layers);
     }
 
-    public static NetworkConfig From(NeuralNetwork network)
+    public static NeuralNetworkData From(NeuralNetwork network)
     {
         var layers = new LayerConfig[network.Layers.Length];
         for (int i = 0; i < network.Layers.Length; i++)
@@ -25,10 +31,10 @@ public sealed record NetworkConfig(LayerConfig[] Layers)
             layers[i] = new LayerConfig(neuronData);
         }
 
-        return new NetworkConfig(layers);
+        return new NeuralNetworkData(layers);
     }
 
-    public NetworkConfig DeepCopy()
+    public NeuralNetworkData DeepCopy()
     {
         var layers = new LayerConfig[Layers.Length];
         for (int i = 0; i < Layers.Length; i++)
@@ -45,7 +51,7 @@ public sealed record NetworkConfig(LayerConfig[] Layers)
             layers[i] = new LayerConfig(neuronData);
         }
 
-        return new NetworkConfig(layers);
+        return new NeuralNetworkData(layers);
     }
 
     public override int GetHashCode()
