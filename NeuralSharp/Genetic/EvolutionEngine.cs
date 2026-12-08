@@ -2,7 +2,7 @@
 
 namespace NeuralSharp.Genetic
 {
-    public class EvolutionEngine<TGenome>
+    public class EvolutionEngine<TGenome> where TGenome : IGenome<TGenome>
     {
 
         private IPopulationEvaluator<TGenome> _populationEvaluator;
@@ -23,23 +23,27 @@ namespace NeuralSharp.Genetic
             _selectionStrategy = selectionStrategy;
             _observers = observers;
         }
-        public async Task<EvolutionResult<TGenome>> Run(IEnumerable<TGenome> seedPopulation, ITerminationCriterion<TGenome> termination, int seed, CancellationToken cToken = default)
+        public async Task<EvolutionResult<TGenome>> Run(IEnumerable<TGenome> seedPopulation, ITerminationCriterion<TGenome> termination, int elitismCount, int seed, CancellationToken cToken = default)
         {
             /*evaluate via IPopulationEvaluator, rank, snapshot (including min/mean/max diversity via IDistance), notify observers, check ITerminationCriterion, select parents, elitism, reproduce.*/
 
             List<TGenome> population = new(seedPopulation); // Not sure if I should just pass in a list instead.
 
+            if(population.Count == 0) throw new ArgumentException("Seed population cannot be empty.");
+            if(elitismCount > population.Count/2) throw new ArgumentException("Elitism count exceeds half the seed population size.");
+
             List<GenerationSnapshot<TGenome>> history = new();
-            GenerationSnapshot<TGenome> currentGeneration = new(0, seed, new List<EvaluatedIndividual<TGenome>>(), 0, 0, 0, 0, 0, 0, 0, 0, TimeSpan.Zero);
+            GenerationSnapshot<TGenome> currentGeneration = null!;
 
             Random random = new(seed);
             StopReason? stopReason = null;
-            List<EvaluatedIndividual<TGenome>> rankedPopulation = seedPopulation.Select(g => new EvaluatedIndividual<TGenome>(g, new FitnessResult(0))).ToList();
+            List<EvaluatedIndividual<TGenome>> rankedPopulation = null!;
             long evaluations = 0;
 
             for(int gen = 0; true; gen++) // Breaks in the middle.
             {
                 int generationSeed = random.Next();
+                Random genRng = new(generationSeed);
 
                 Stopwatch stopwatch = new();
                 stopwatch.Start();
@@ -51,13 +55,10 @@ namespace NeuralSharp.Genetic
 
                 evaluations += population.Count;
                 // Create and populate the evaluated individual list.
-                rankedPopulation = new();
-                rankedPopulation.AddRange(results.Select(result => new EvaluatedIndividual<TGenome>(result.Item1, result.Item2)));
-
-                // Then rank them.
-
-                rankedPopulation = rankedPopulation.OrderByDescending(a => a.Fitness.Value).ToList();
-
+                rankedPopulation = results
+                    .Select(r => new EvaluatedIndividual<TGenome>(r.Item1, r.Item2))
+                    .OrderByDescending(a => a.Fitness.Value)
+                    .ToList();
                 // Finally, score the whole set.
                 double best = rankedPopulation[0].Fitness.Value;
                 double worst = rankedPopulation[rankedPopulation.Count - 1].Fitness.Value;
@@ -75,20 +76,8 @@ namespace NeuralSharp.Genetic
 
                 // Inform the presses.
 
-                IEnumerable<Task> observerTasks = _observers.Select(
-                    observer => observer.OnGenerationAsync(
-                        currentGeneration,
-                        cToken));
-
-                try
-                {
-                    await Task.WhenAll(observerTasks);
-                }
-                catch(OperationCanceledException)
-                {
-                    stopReason = StopReason.Cancelled;
-                    break;
-                }
+                foreach(var observer in _observers)
+                    await observer.OnGenerationAsync(currentGeneration, cToken);
 
                 // Stop if we are done.
                 stopReason = termination.ShouldStop(currentGeneration, history);
@@ -99,6 +88,22 @@ namespace NeuralSharp.Genetic
 
                 // And now, we figure out what to do with all our fancy data.
                 // Select parents, do elitism, reproduce, and continue the loop.
+
+                // Survivor selection: elites carry over unchanged (cloned to keep history clean).
+                var nextPopulation = new List<TGenome>(population.Count);
+                for(int i = 0; i < elitismCount; i++)
+                    nextPopulation.Add(rankedPopulation[i].Genome.Clone());
+
+                // Fill the rest by breeding: select two parents, crossover, mutate.
+                while(nextPopulation.Count < population.Count)
+                {
+                    var parents = _selectionStrategy.SelectParents(rankedPopulation, 2, genRng);
+                    var child = _crossover.Crossover(parents[0], parents[1], genRng);
+                    child = _mutator.Mutate(child, 1.0f, genRng);   // strength: 1.0 for now
+                    nextPopulation.Add(child);
+                }
+
+                population = nextPopulation;
 
             }
             return new EvolutionResult<TGenome>(
