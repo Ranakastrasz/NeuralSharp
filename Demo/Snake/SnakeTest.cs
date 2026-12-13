@@ -25,7 +25,7 @@ internal sealed class
         _evolution = evolution;
     }
 
-    public override int Execute([NotNull] CommandContext context, [NotNull] Settings settings)
+    public override int Execute([NotNull] CommandContext context, [NotNull] Settings settings, CancellationToken token)
     {
         Console.WriteLine("#####################################");
         Console.WriteLine($"Running SnakeTest with {settings.Offspring} population tested {settings.Runs} times for {settings.Generations} generations.");

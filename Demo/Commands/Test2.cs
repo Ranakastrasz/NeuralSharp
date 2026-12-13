@@ -22,7 +22,7 @@ internal sealed class
         _activationFunction = activationFunction;
     }
 
-    public override int Execute([NotNull] CommandContext context, [NotNull] Settings settings)
+    public override int Execute([NotNull] CommandContext context, [NotNull] Settings settings, CancellationToken token)
     {
         Console.WriteLine("#####################################");
         Console.WriteLine($"Running test 2 with {settings.Values} values for {settings.Iterations} iterations.");

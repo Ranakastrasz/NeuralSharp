@@ -51,10 +51,15 @@ internal sealed class
         _biasGenerator = biasGenerator;
         _activationFunction = activationFunction;
         _evolution = evolution;
+        _tests = Array.Empty<Gates.Gates.GateTest>();
+        _networks = Array.Empty<NeuralNetwork>();
+        _fitnessScores = Array.Empty<List<float>>();
+        _softPassAt = Array.Empty<int>();
+        _hardPassAt = Array.Empty<int>();
     }
 
 
-    public override async Task<int> ExecuteAsync([NotNull] CommandContext context, [NotNull] Settings settings)
+    public override async Task<int> ExecuteAsync([NotNull] CommandContext context, [NotNull] Settings settings, CancellationToken token)
     {
         Console.WriteLine("#####################################");
         Console.WriteLine($"Running TestGatesGenetic with {settings.Offspring} population, network size {settings.Size} for {settings.Generations} generations.");

@@ -10,10 +10,11 @@
 
 	<ItemGroup>
 		<PackageReference Include="Aptacode.AppFramework" Version="1.2.0" />
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="7.0.0" />
-		<PackageReference Include="Microsoft.Extensions.Logging" Version="7.0.0" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Console" Version="7.0.0" />
-		<PackageReference Include="Spectre.Console" Version="0.44.0" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Logging" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.1" />
+		<PackageReference Include="Spectre.Console" Version="0.57.2" />
+		<PackageReference Include="Spectre.Console.Cli" Version="0.57.2" />
 	</ItemGroup>
 
 	<ItemGroup>

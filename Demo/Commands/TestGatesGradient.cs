@@ -37,7 +37,7 @@ internal sealed class
         _activationFunction = activationFunction;
     }
 
-    public override int Execute([NotNull] CommandContext context, [NotNull] Settings settings)
+    public override int Execute([NotNull] CommandContext context, [NotNull] Settings settings, CancellationToken token)
     {
         Console.WriteLine("#####################################");
         Console.WriteLine($"Running test Gates with for {settings.Iterations} iterations.");
