@@ -6,3 +6,4 @@
 using System.Diagnostics.CodeAnalysis;
 
 [assembly: SuppressMessage("Style", "IDE0290:Use primary constructor", Justification = "<Pending>", Scope = "member", Target = "~M:Demo.Commands.TestGatesGenetic.#ctor(NeuralSharp.Generators.IWeightGenerator,NeuralSharp.Generators.IBiasGenerator,NeuralSharp.Activation.IActivationFunction,NeuralSharp.Genetic.NetworkTrainer)")]
+[assembly: SuppressMessage("Style", "IDE0290:Use primary constructor", Justification = "<Pending>", Scope = "member", Target = "~M:Demo.Commands.TestBackpropMaxCommand.#ctor(NeuralSharp.Generators.IWeightGenerator,NeuralSharp.Generators.IBiasGenerator,NeuralSharp.Activation.IActivationFunction)")]

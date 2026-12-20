@@ -8,13 +8,13 @@ using Spectre.Console.Cli;
 namespace Demo.Commands;
 
 internal sealed class
-    Test2Command : Command<Test2Command.Settings> //Got rid of the code in this because it's no longer correct with how the products are structured, need to rewrite this at some point.
+    TestBackpropSinCommand : Command<TestBackpropSinCommand.Settings> //Got rid of the code in this because it's no longer correct with how the products are structured, need to rewrite this at some point.
 {
     private readonly IActivationFunction _activationFunction;
     private readonly IBiasGenerator _biasGenerator;
     private readonly IWeightGenerator _weightGenerator;
 
-    public Test2Command(IWeightGenerator weightGenerator, IBiasGenerator biasGenerator,
+    public TestBackpropSinCommand(IWeightGenerator weightGenerator, IBiasGenerator biasGenerator,
         IActivationFunction activationFunction)
     {
         _weightGenerator = weightGenerator;

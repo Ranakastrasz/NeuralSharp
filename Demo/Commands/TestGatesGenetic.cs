@@ -1,13 +1,8 @@
 ﻿using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
-using System.Drawing;
-using System.Runtime.CompilerServices;
 using System.Text;
-using System.Xml.Linq;
 
 using Demo.Gates;
-
-using Microsoft.Extensions.Logging;
 
 using NeuralSharp;
 using NeuralSharp.Activation;
@@ -15,21 +10,15 @@ using NeuralSharp.Generators;
 using NeuralSharp.Genetic;
 using NeuralSharp.Serialization;
 
-using Newtonsoft.Json.Linq;
-
-using Snake;
-
 using Spectre.Console;
 using Spectre.Console.Cli;
 
-using static System.Net.Mime.MediaTypeNames;
 using static Demo.Gates.Gates;
-using static Demo.Helpers;
 
 namespace Demo.Commands;
 
 internal sealed class
-    TestGatesGenetic: AsyncCommand<TestGatesGenetic.Settings> //Got rid of the code in this because it's no longer correct with how the products are structured, need to rewrite this at some point.
+    TestGatesGenetic: AsyncCommand<TestGatesGenetic.Settings>
 {
     private readonly IActivationFunction _activationFunction;
     private readonly IBiasGenerator _biasGenerator;
@@ -51,11 +40,11 @@ internal sealed class
         _biasGenerator = biasGenerator;
         _activationFunction = activationFunction;
         _evolution = evolution;
-        _tests = Array.Empty<Gates.Gates.GateTest>();
-        _networks = Array.Empty<NeuralNetwork>();
-        _fitnessScores = Array.Empty<List<float>>();
-        _softPassAt = Array.Empty<int>();
-        _hardPassAt = Array.Empty<int>();
+        _tests = [];
+        _networks = [];
+        _fitnessScores = [];
+        _softPassAt = [];
+        _hardPassAt = [];
     }
 
 
@@ -188,9 +177,7 @@ internal sealed class
         }
         fitness /= test.TruthTables.Count;
         return fitness;
-
     }
-
 
     public sealed class Settings: CommandSettings
     {

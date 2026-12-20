@@ -35,10 +35,10 @@ var registrar = new TypeRegistrar(services);
 var app = new CommandApp(registrar);
 app.Configure(config =>
 {
-    config.AddCommand<Test1Command>("test1")
+    config.AddCommand<TestBackpropMaxCommand>("test1")
         .WithDescription("Run Test 1");
 
-    config.AddCommand<Test2Command>("test2")
+    config.AddCommand<TestBackpropSinCommand>("test2")
         .WithDescription("Run Test 2");
 
     config.AddCommand<TestGatesGradient>("testGates")

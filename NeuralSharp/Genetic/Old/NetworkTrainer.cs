@@ -105,30 +105,6 @@ public sealed class NetworkTrainer
         return bestNetwork;
     }
 
-    //private float EuclideanDistance(object v1, object v2)
-    //{
-    //    float[] vector1 = (float[])v1;
-    //    float[] vector2 = (float[])v2;
-    //    if(vector1.Length != vector2.Length)
-    //        throw new ArgumentException("Vectors must be of the same length.");
-    //    float sum = 0;
-    //    for(int i = 0; i < vector1.Length; i++)
-    //    {
-    //        float diff = vector1[i] - vector2[i];
-    //        sum += diff * diff;
-    //    }
-    //    return (float)Math.Sqrt(sum);
-    //}
-    //private object FlattenToVector(NeuralNetwork item1)
-    //{
-    //    var weights = item1.GetWeights();
-    //    var biases = item1.GetBiases();
-    //    float[] vector = new float[weights.Length + biases.Length];
-    //    Array.Copy(weights, 0, vector, 0, weights.Length);
-    //    Array.Copy(biases, 0, vector, weights.Length, biases.Length);
-    //    return vector;
-    //}
-
     /// <summary>
     /// Executes the given network task a specified number of times and returns the average score
     /// </summary>
