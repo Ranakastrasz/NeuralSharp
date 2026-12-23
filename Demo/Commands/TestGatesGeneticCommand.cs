@@ -18,7 +18,7 @@ using static Demo.Gates.Gates;
 namespace Demo.Commands;
 
 internal sealed class
-    TestGatesGenetic: AsyncCommand<TestGatesGenetic.Settings>
+    TestGatesGeneticCommand: AsyncCommand<TestGatesGeneticCommand.Settings>
 {
     private readonly IActivationFunction _activationFunction;
     private readonly IBiasGenerator _biasGenerator;
@@ -33,7 +33,7 @@ internal sealed class
     private int[] _hardPassAt;
 
 
-    public TestGatesGenetic(IWeightGenerator weightGenerator, IBiasGenerator biasGenerator,
+    public TestGatesGeneticCommand(IWeightGenerator weightGenerator, IBiasGenerator biasGenerator,
         IActivationFunction activationFunction, NetworkTrainer evolution)
     {
         _weightGenerator = weightGenerator;

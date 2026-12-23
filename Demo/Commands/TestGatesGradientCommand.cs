@@ -22,14 +22,14 @@ using static Demo.Helpers;
 namespace Demo.Commands;
 
 internal sealed class
-    TestGatesGradient : Command<TestGatesGradient.Settings> //Got rid of the code in this because it's no longer correct with how the products are structured, need to rewrite this at some point.
+    TestGatesGradientCommand : Command<TestGatesGradientCommand.Settings> //Got rid of the code in this because it's no longer correct with how the products are structured, need to rewrite this at some point.
 {
     private readonly IActivationFunction _activationFunction;
     private readonly IBiasGenerator _biasGenerator;
     private readonly IWeightGenerator _weightGenerator;
 
 
-    public TestGatesGradient(IWeightGenerator weightGenerator, IBiasGenerator biasGenerator,
+    public TestGatesGradientCommand(IWeightGenerator weightGenerator, IBiasGenerator biasGenerator,
         IActivationFunction activationFunction)
     {
         _weightGenerator = weightGenerator;

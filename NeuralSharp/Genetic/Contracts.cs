@@ -205,4 +205,15 @@
         /// <returns>A task representing the asynchronous notification operation.</returns>
         Task OnGenerationAsync(GenerationSnapshot<TGenome> snapshot, CancellationToken ct);
     }
+
+    /*
+     * Example delegate for each class allowing simple inline definining.
+     public sealed class DelegateMutator<TGenome> : IMutator<TGenome>
+    {
+        private readonly Func<TGenome, float, Random, TGenome> _fn;
+        public DelegateMutator(Func<TGenome, float, Random, TGenome> fn) => _fn = fn;
+        public TGenome Mutate(TGenome genome, float strength, Random random)
+            => _fn(genome, strength, random);
+    }
+     */
 }

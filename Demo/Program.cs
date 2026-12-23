@@ -41,11 +41,14 @@ app.Configure(config =>
     config.AddCommand<TestBackpropSinCommand>("test2")
         .WithDescription("Run Test 2");
 
-    config.AddCommand<TestGatesGradient>("testGates")
+    config.AddCommand<TestGatesGradientCommand>("testGates")
         .WithDescription("Run TestGates");
 
-    config.AddCommand<TestGatesGenetic>("testGatesGenetic")
+    config.AddCommand<TestGatesGeneticCommand>("testGatesGenetic")
         .WithDescription("Run TestGatesGenetic");
+
+    config.AddCommand<TestEvoStringMatchCommand>("testEvoStringMatch")
+        .WithDescription("Run TestEvoStringMatch");
 
     config.AddCommand<Test3Command>("snake")
     .WithDescription("Run Test Snake");
@@ -56,7 +59,9 @@ app.Configure(config =>
 #endif
 });
 
-app.Run(new[] { "testGatesGenetic", "1000", "50", "4" });
+//app.Run(new[] { "testGatesGenetic", "1000", "50", "4" });
+app.Run(new[] { "testEvoStringMatch", "1000", "1000" });
+
 
 // If args were supplied, run once and exit (normal CLI behaviour).
 if(args.Length > 0)
